@@ -1,6 +1,11 @@
 const { Pool } = require("pg");
+
 const pool = new Pool({
-  connectionString:
-    "postgres://postgres:kathir@1234@localhost:5432/rental_scout",
+  user: "postgres",
+  password: "kathir@1234",
+  host: "localhost",
+  port: 5432,
+  database: "rental_scout",
 });
+
 module.exports = pool;
