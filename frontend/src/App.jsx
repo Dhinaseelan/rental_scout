@@ -5,6 +5,7 @@ function App() {
     const [listings, setListings] = useState([]);
     const [loading, setloading] = useState(true);
     const [error, setError] = useState("");
+    const [user, setUser] = useState(null);
     const [form, setForm] = useState({
         title: "",
         location: "",
@@ -63,6 +64,22 @@ function App() {
                 setListings(listings.filter((listing) => listing.id !== id));
             });
     }
+    function handleSave(listingId) {
+        fetch("http://localhost:5000/api/saved-listings", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+                user_id: 1,
+                listing_id: listingId,
+            }),
+        })
+            .then((res) => res.json())
+            .then((data) => {
+                console.log(data);
+            });
+    }
     return (
         <main>
             <h1>Rental Scout</h1>
@@ -115,6 +132,9 @@ function App() {
                     <p>{listing.bedrooms} bedrooms</p>
                     <button type="button" onClick={() => handleDelete(listing.id)}>
                         Delete
+                    </button>
+                    <button type="button" onClick={() => handleSave(listing.id)}>
+                        Save
                     </button>
                 </div>
 
