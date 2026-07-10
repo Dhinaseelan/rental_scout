@@ -54,6 +54,15 @@ function App() {
                 });
             });
     }
+    function handleDelete(id) {
+        fetch(`http://localhost:5000/api/listings/${id}`, {
+            method: "DELETE",
+        })
+            .then((res) => res.json())
+            .then(() => {
+                setListings(listings.filter((listing) => listing.id !== id));
+            });
+    }
     return (
         <main>
             <h1>Rental Scout</h1>
@@ -104,6 +113,9 @@ function App() {
                     <p>{listing.location}</p>
                     <p>₹{listing.price}</p>
                     <p>{listing.bedrooms} bedrooms</p>
+                    <button type="button" onClick={() => handleDelete(listing.id)}>
+                        Delete
+                    </button>
                 </div>
 
             ))}
